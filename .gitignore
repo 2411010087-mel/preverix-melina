@@ -1,0 +1,25 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.key
+
+# XAMPP / PHP
+/vendor/
+*.log
+
+# Base de datos local
+*.sql.bak
+/database/dumps/
+
+# Python (servidor MCP)
+__pycache__/
+*.pyc
+.venv/
+
+# n8n: no versionar credenciales
+n8n/credentials*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
