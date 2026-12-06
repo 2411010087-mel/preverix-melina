@@ -226,3 +226,4 @@ Verificación: salida de prueba con `CLM-999` inexistente → recomendación des
 | INV-8 | R-07 |
 
 
+

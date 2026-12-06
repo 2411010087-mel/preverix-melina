@@ -27,16 +27,15 @@ Fecha: 05/12/2026 · Insumo: D0 del Día 1 (`docs/D0.pdf`).
 | INV-8 | R-07 | `CHECK` de `persona.identificador_publico`, ausencia de columnas de correo y teléfono, `ValidadorDatos` |
 
 ## C. Cinco correcciones
-Herramienta que generó el borrador: **Claude** (chat). No se usó Kiro en esta entrega; ver el bloque D. Las correcciones salen de contrastar el borrador con las secciones 3 a 7 del Documento 2 y de verificar que lo citado en un archivo exista en los demás.
+Herramientas: **Kiro** (requirements.md y design.md) y **Claude** (borrador inicial de los archivos).
 
-| N.º | Qué generó la herramienta | Por qué era incorrecto o insuficiente | Cómo quedó |
-|---|---|---|---|
-| 1 | R-10 incluía un criterio que bloqueaba crear un segundo expediente. | Es un requisito sobre cuentas de varios clientes, que quedó fuera del alcance; la rúbrica penaliza requisitos de lo excluido. | Se eliminó; R-10.2 exige justificación al modificar las decisiones de la ficha; tarea 3.2 actualizada. |
-| 2 | R-19 mezclaba el hito R01 con la exportación del reporte. | Dos responsabilidades en un requisito dificultan comprobarlo y dejaban el componente 6 sin un requisito propio de exportación. | R-19 queda solo con el hito R01; nuevo R-20 para la exportación; P7 y tarea 9.4 apuntan a R-20. |
-| 3 | `afirmacion.sujeto_id` apuntaba a cargo, persona o vínculo sin clave foránea posible. | Una referencia sin integridad permitía afirmaciones sobre sujetos inexistentes, lo que debilita INV-1. | Nota en el diseño (3.2) y `ValidadorAfirmacion` verifica que el sujeto exista; tarea 4.1 actualizada. |
-| 4 | `ADR-002` citaba la vista `v_afirmacion_actual`, que `design.md` no definía. | La trazabilidad exige que lo citado exista en los archivos. | Sección 3.3 de `design.md` define las vistas `v_afirmacion_actual` y `v_afirmacion_pendiente`; se añade a INV-6 y a la tarea 2.4. |
-| 5 | Familia funcional y nivel eran texto libre en `cargo` y `celda_matriz`. | Texto libre permite variantes («Compras» / «compras de bienes») que rompen la agrupación y el auditor de nueve celdas. | Listas cerradas (`ENUM`) en ambas tablas; solo `cargo` admite `sin_clasificar` para atender R-18. |
-
+| N.º | Herramienta | Qué generó | Por qué era incorrecto o insuficiente | Cómo quedó |
+|---|---|---|---|---|
+| 1 | Kiro | La tabla de componentes de design.md sustituyó «Ficha de expediente» por «Reporte». | Los seis componentes del PMV son los del D0 y de product.md; faltaba la ficha. | Tabla rehecha con los seis componentes correctos. |
+| 2 | Kiro | Dejó numeración 6.x y 7.x dentro del diseño. | Secciones con numeración inconsistente y referencias rotas desde validacion.md. | Se quitó la numeración de los subtítulos del diseño. |
+| 3 | Kiro | En Testing propuso «una librería de PBT para PHP». | Es una dependencia fuera de tech.md; el prompt prohibía otras tecnologías. | Las pruebas de propiedades se implementan en tests/ sin dependencias nuevas. |
+| 4 | Kiro | Validó el formato de requirements.md pero dejó «R-09 a R-17» en la introducción. | El documento tiene 20 requisitos; el texto contradecía el contenido. | Corregido a «R-09 a R-20». |
+| 5 | Claude | Un requisito (R-10) que bloqueaba crear un segundo expediente. | Es un requisito sobre cuentas de varios clientes, que quedó fuera del alcance. | Se eliminó; R-10.2 exige justificación al modificar las decisiones de la ficha. |
 ## D. Registro de uso de IA
 Herramientas: **Kiro** (spec de requisitos y validación de formato) y **Claude** (Anthropic, chat: borrador inicial de los archivos y guía de pasos).
 
@@ -47,3 +46,4 @@ Herramientas: **Kiro** (spec de requisitos y validación de formato) y **Claude*
 | 3 | Kiro | Generar la spec «preverix-pmv» con flujo Requisitos primero | Crea la especificación «preverix-pmv» siguiendo los archivos de steering. El producto es PREVERIX, un motor de inteligencia comercial B2B que ayuda a un proveedor de FRP/PRFV (rejillas, plataformas y tuberías) que nunca ha vendido a Minera Las Bambas a saber a quién acudir y por qué canal. [prompt completo del Documento 2 con alcance, exclusiones, requisitos R-01 a R-08 e invariantes] | Kiro validó el formato de requirements.md y reescribió sus encabezados a su plantilla; el contenido de los 20 requisitos se conservó |
 
 Los ejemplos de JSON de design.md usan texto ficticio y no describen la estructura real de Minera Las Bambas.
+
