@@ -38,8 +38,12 @@ Herramienta que generó el borrador: **Claude** (chat). No se usó Kiro en esta 
 | 5 | Familia funcional y nivel eran texto libre en `cargo` y `celda_matriz`. | Texto libre permite variantes («Compras» / «compras de bienes») que rompen la agrupación y el auditor de nueve celdas. | Listas cerradas (`ENUM`) en ambas tablas; solo `cargo` admite `sin_clasificar` para atender R-18. |
 
 ## D. Registro de uso de IA
-| Herramienta | Finalidad | Prompt literal |
-|---|---|---|
-| Claude (Anthropic), en chat | Generar el borrador de todos los archivos del repositorio a partir del Documento 2, del D0 y de la rúbrica del Día 2; revisar la trazabilidad y corregirla (bloque C). | «SUBÍ ESE DEL D1 Y TUVE 18, AHORA TENGO QUE HACER ESE DE DÍA 2, AYUDAME A REALIZARLO» (con el Documento 2 y el D0 adjuntos). |
+Herramientas: **Kiro** (spec de requisitos y validación de formato) y **Claude** (Anthropic, chat: borrador inicial de los archivos y guía de pasos).
 
-Los archivos no se generaron con Kiro. Los ejemplos de JSON de `design.md` usan texto ficticio y no describen la estructura real de Minera Las Bambas.
+| N.º | Herramienta | Finalidad | Prompt literal | Resultado |
+|---|---|---|---|---|
+| 1 | Claude | Generar el borrador inicial de los archivos del repositorio a partir del Documento 2 y del D0 | «SUBÍ ESE DEL D1 Y TUVE 18, AHORA TENGO QUE HACER ESE DE DÍA 2, AYUDAME A REALIZARLO» (con el Documento 2 y el D0 adjuntos) | Borrador de steering, requirements, design, tasks, dos ADR, README y validacion.md |
+| 2 | Claude | Guía de pasos para trabajar con Kiro, GitHub y Git | «DAME SINO PARA HACERLO YO, PERO FAST VV, PASO A PASO» y «DAME PARA HACERLO DESDE CERO PORFA AVER» | Pasos y comandos |
+| 3 | Kiro | Generar la spec «preverix-pmv» con flujo Requisitos primero | Crea la especificación «preverix-pmv» siguiendo los archivos de steering. El producto es PREVERIX, un motor de inteligencia comercial B2B que ayuda a un proveedor de FRP/PRFV (rejillas, plataformas y tuberías) que nunca ha vendido a Minera Las Bambas a saber a quién acudir y por qué canal. [prompt completo del Documento 2 con alcance, exclusiones, requisitos R-01 a R-08 e invariantes] | Kiro validó el formato de requirements.md y reescribió sus encabezados a su plantilla; el contenido de los 20 requisitos se conservó |
+
+Los ejemplos de JSON de design.md usan texto ficticio y no describen la estructura real de Minera Las Bambas.
