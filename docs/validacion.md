@@ -35,7 +35,7 @@ Herramientas: **Kiro** (requirements.md y design.md) y **Claude** (borrador inic
 | 2 | Kiro | Dejó numeración 6.x y 7.x dentro del diseño. | Secciones con numeración inconsistente y referencias rotas desde validacion.md. | Se quitó la numeración de los subtítulos del diseño. |
 | 3 | Kiro | En Testing propuso «una librería de PBT para PHP». | Es una dependencia fuera de tech.md; el prompt prohibía otras tecnologías. | Las pruebas de propiedades se implementan en tests/ sin dependencias nuevas. |
 | 4 | Kiro | Validó el formato de requirements.md pero dejó «R-09 a R-17» en la introducción. | El documento tiene 20 requisitos; el texto contradecía el contenido. | Corregido a «R-09 a R-20». |
-| 5 | Claude | Un requisito (R-10) que bloqueaba crear un segundo expediente. | Es un requisito sobre cuentas de varios clientes, que quedó fuera del alcance. | Se eliminó; R-10.2 exige justificación al modificar las decisiones de la ficha. |
+
 ## D. Registro de uso de IA
 Herramientas: **Kiro** (spec de requisitos y validación de formato) y **Claude** (Anthropic, chat: borrador inicial de los archivos y guía de pasos).
 
