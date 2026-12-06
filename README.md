@@ -1,6 +1,6 @@
 # PREVERIX — Especificación del PMV (Día 2)
 
-**Equipo:** N (Equipo N)
+**Equipo:** Eclipse
 **Integrantes:** Huaman Huaraca, María Melina — responsable de todos los archivos del repositorio (integrante único).
 **Curso:** IA y Sistemas Expertos · VI ciclo · 2026-II · Universidad Nacional de Cañete
 **Docente:** Dra. Amanda Durán Carhuamaca
@@ -29,3 +29,4 @@
 
 ## Seguridad
 El repositorio no contiene claves de API. `.env` está en `.gitignore`.
+
