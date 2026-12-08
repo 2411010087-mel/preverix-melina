@@ -23,3 +23,5 @@ n8n/credentials*.json
 # Sistema
 .DS_Store
 Thumbs.db
+
+/app/config.php

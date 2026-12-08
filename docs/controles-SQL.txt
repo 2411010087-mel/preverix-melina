@@ -1,0 +1,12 @@
+Motor: 10.4.32-MariaDB
+INV-1 · fuente ausente · rechazo 1048
+INV-1 · fuente inexistente · rechazo 1452
+INV-2 · idioma obligatorio · rechazo 1048
+INV-3 · cargo desconocido por el catálogo · rechazo 1452
+INV-4 · consulta obligatoria · rechazo 1048
+INV-5 · estado ajeno al catálogo · rechazo 1265
+INV-5 · vigencia ajena al catálogo · rechazo 1265
+INV-6 · valor protegido · rechazo 1644
+INV-6 · historial protegido · rechazo 1644
+INV-8 · código sin prefijo · rechazo 4025
+INV-8 · atribución simulada a fuente oficial · rechazo 1644

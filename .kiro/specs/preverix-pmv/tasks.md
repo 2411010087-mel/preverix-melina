@@ -24,6 +24,12 @@ preverix-melina/
 └─ docs/
 ```
 
+## Corte del Día 3
+     
+La marca [x] indica la entrega del alcance D3 con las enmiendas del diseño. Se implementaron PDO y las cuatro pantallas del Documento 3. Los puntos 1.1–1.3, 4.1–4.4 y 5.1 tienen avances parciales: conexión, enrutador, validación de manuales, cálculo de vigencia, modelo de cargos y personas, y directorio con filtros. Las pantallas y clases adicionales del plan general quedan pendientes. La presentación de sugerencias de 5.2 se verifica en P2; el futuro cálculo de R00 queda para la etapa de auditoría.
+
+Se descartó la RFQ recibida de 2.7 para esta entrega. El script físico es database/seed.sql. No se ha cerrado el PMV completo. La bitácora y las salidas de tests documentan V1–V5.
+
 ## Tasks
 
 - [ ] 1. Preparar el entorno
@@ -35,30 +41,30 @@ preverix-melina/
   - [ ] 1.3 Crear `app/public/index.php` con enrutador simple, `app/vistas/` con plantilla base y `app/src/` con las subcarpetas `Servicios/`, `Repositorios/`, `Validadores/`, `Ia/`
     - _Requisitos: R-09_
 
-- [ ] 2. Esquema de base de datos (`database/schema.sql`)
-  - [ ] 2.1 Crear `organizacion`, `alias_organizacion` (idioma `es`/`en`), `expediente` (ocho campos de ficha más las tres decisiones con justificaciones NOT NULL) y `celda_matriz` (nueve celdas únicas por `expediente_id`)
+- [x] 2. Esquema de base de datos (`database/schema.sql`)
+  - [x] 2.1 Crear `organizacion`, `alias_organizacion` (idioma `es`/`en`), `expediente` (ocho campos de ficha más las tres decisiones con justificaciones NOT NULL) y `celda_matriz` (nueve celdas únicas por `expediente_id`)
     - _Requisitos: R-09, R-10, R-03_
-  - [ ] 2.2 Crear `cargo`, `persona` y `vinculo` como tablas separadas: título original, idioma y traducción en campos distintos; `persona` con `CHECK (es_simulada = 0 OR identificador_publico LIKE 'DEMO-%')` y sin columnas de correo ni teléfono; `vinculo.cargo_id` opcional
+  - [x] 2.2 Crear `cargo`, `persona` y `vinculo` como tablas separadas: título original, idioma y traducción en campos distintos; `persona` con `CHECK (es_simulada = 0 OR identificador_publico LIKE 'DEMO-%')` y sin columnas de correo ni teléfono; `vinculo.cargo_id` opcional
     - _Requisitos: R-01, R-07_
-  - [ ] 2.3 Crear `fuente` con `fecha_consulta` NOT NULL, `fecha_dato` NULL, `origen_clave`, `alerta_instruccion` y enumeración de tipos
+  - [x] 2.3 Crear `fuente` con `fecha_consulta` NOT NULL, `fecha_dato` NULL, `origen_clave`, `alerta_instruccion` y enumeración de tipos
     - _Requisitos: R-06, R-04, R-02_
-  - [ ] 2.4 Crear `afirmacion` con `fuente_id` NOT NULL y clave foránea, `CHECK (CHAR_LENGTH(fragmento_literal) > 0)`, siete estados de evidencia, tres vigencias, `estado_revision`, `version`, `es_historico`, `reemplaza_id`; y las vistas `v_afirmacion_actual` y `v_afirmacion_pendiente`
+  - [x] 2.4 Crear `afirmacion` con `fuente_id` NOT NULL y clave foránea, `CHECK (CHAR_LENGTH(fragmento_literal) > 0)`, siete estados de evidencia, tres vigencias, `estado_revision`, `version`, `es_historico`, `reemplaza_id`; y las vistas `v_afirmacion_actual` y `v_afirmacion_pendiente`
     - _Requisitos: R-11, R-12, R-13, R-15_
-  - [ ] 2.5 Crear el disparador `trg_afirmacion_inmutable` que rechace cualquier `UPDATE` directo sobre `valor`, `fragmento_literal` o `fuente_id`
+  - [x] 2.5 Crear el disparador `trg_afirmacion_inmutable` que rechace cualquier `UPDATE` directo sobre `valor`, `fragmento_literal` o `fuente_id`
     - _Requisitos: R-12_
-  - [ ] 2.6 Crear `accion`, `llamada_ia` (presupuesto de 25 llamadas, `es_reintento`) y `rechazo_afirmacion` (motivo y contenido propuesto con fecha)
+  - [x] 2.6 Crear `accion`, `llamada_ia` (presupuesto de 25 llamadas, `es_reintento`) y `rechazo_afirmacion` (motivo y contenido propuesto con fecha)
     - _Requisitos: R-08, R-11, R-16, R-19_
-  - [ ] 2.7 Crear `database/seeds_demo.sql` solo con datos ficticios: personas `DEMO-`, evento simulado `DEMO-RFQ-001` y fuentes de ejemplo
+  - [x] 2.7 Cargar database/seed.sql con la organización documentada y el escenario DEMO. Los seis hitos R01 quedan pendientes.
     - _Requisitos: R-07, R-19_
-  - [ ]* 2.8 Prueba de integración del esquema: aplicar `schema.sql` en XAMPP y verificar `CHECK`, `ENUM`, claves foráneas, disparador y rechazo de inserción directa de afirmación sin `fuente_id`
+  - [x]* 2.8 Prueba de integración del esquema: aplicar `schema.sql` en XAMPP y verificar `CHECK`, `ENUM`, claves foráneas, disparador y rechazo de inserción directa de afirmación sin `fuente_id`
     - _Requisitos: R-11, R-12, R-07_
 
-- [ ] 3. Componente 1: ficha de expediente (pantalla P1)
-  - [ ] 3.1 Formulario y `RepositorioExpediente`: guardar los ocho campos de la ficha y las tres decisiones del D0 (profundidad «estándar», modo «desde cero», formato «HTML imprimible + JSON»), y consultar la ficha tal como se guardó
+- [x] 3. Componente 1: ficha de expediente (pantalla P1)
+  - [x] 3.1 Formulario y `RepositorioExpediente`: guardar los ocho campos de la ficha y las tres decisiones del D0 (profundidad «estándar», modo «desde cero», formato «HTML imprimible + JSON»), y consultar la ficha tal como se guardó
     - _Requisitos: R-09_
-  - [ ] 3.2 Validador de ficha: rechazar el guardado señalando cada campo faltante (cliente, oferta, ruta, decisiones) sin crear expediente; verificación: ficha sin oferta → 0 expedientes nuevos y el mensaje nombra «oferta»
+  - [x] 3.2 Validador de ficha: rechazar el guardado señalando cada campo faltante (cliente, oferta, ruta, decisiones) sin crear expediente; verificación: ficha sin oferta → 0 expedientes nuevos y el mensaje nombra «oferta»
     - _Requisitos: R-10_
-  - [ ] 3.3 Exigir justificación no vacía al modificar profundidad, modo o formato; sin justificación, el valor anterior se conserva
+  - [x] 3.3 Exigir justificación no vacía al modificar profundidad, modo o formato; sin justificación, el valor anterior se conserva
     - _Requisitos: R-10_
 
 - [ ] 4. Componente 2: base de evidencias
@@ -72,7 +78,7 @@ preverix-melina/
     - _Requisitos: R-07_
   - [ ] 4.5 `ServicioCorroboracion`: conteo de fuentes independientes por `origen_clave` (mismo origen → una sola, `reportado_tercero`; orígenes distintos → `corroborado_independiente` con independientes = 2) y detección de conflicto (ambos valores conservados, `pendiente_conflicto`)
     - _Requisitos: R-04, R-05_
-  - [ ] 4.6 `ServicioCorreccion` en transacción: nueva fila con `version + 1` y `reemplaza_id`, la anterior marcada `es_historico = 1` y `vigencia = 'historico'` con su valor intacto
+  - [x] 4.6 `ServicioCorreccion` en transacción: nueva fila con `version + 1` y `reemplaza_id`, la anterior marcada `es_historico = 1` y `vigencia = 'historico'` con su valor intacto
     - _Requisitos: R-12_
   - [ ]* 4.7 Pruebas de propiedades sobre la lógica pura: cálculo de vigencia con pares de fechas generados, validación de afirmaciones con textos generados, versionado de correcciones, conteo de independencia (mínimo 100 iteraciones, etiquetadas `Feature: preverix-pmv, Property {n}`)
     - **Property 4, 6, 10** — **Validates: Requirements R-06, R-12, R-04**
@@ -80,7 +86,7 @@ preverix-melina/
 - [ ] 5. Componente 3: directorio y mapa (pantalla P4)
   - [ ] 5.1 Listado agrupado por familia funcional y nivel conservando el título literal; grupo «Sin clasificar» para cargos fuera de la matriz, sin descartar ni fusionar
     - _Requisitos: R-18_
-  - [ ] 5.2 Componente visual `InsigniaEstado`: estado de evidencia (7) y vigencia (3) visibles en cada dato; «Sugerido por PREVERIX» con insignia y estilo propios, fuera del recuento de hechos de R00
+  - [x] 5.2 Componente visual `InsigniaEstado`: estado de evidencia (7) y vigencia (3) visibles en cada dato; «Sugerido por PREVERIX» con insignia y estilo propios, fuera del recuento de hechos de R00
     - _Requisitos: R-13_
   - [ ] 5.3 Visualización de conflictos: ambos valores con su fuente y estado «Pendiente o en conflicto»; el cargo en conflicto no cierra R00
     - _Requisitos: R-05_
@@ -139,7 +145,7 @@ preverix-melina/
 ## Notes
 
 - **Presupuesto de IA**: 25 llamadas por expediente, reintentos incluidos; PHP cuenta antes de enviar y bloquea la 26.ª. Las lecturas a la base y las consultas del MCP no cuentan. Al agotarse se publica un resultado parcial con la causa (regla 6 del motor).
-- **Seeds**: `database/seeds_demo.sql` contiene solo datos ficticios; toda persona simulada usa identificador `DEMO-` y nombre evidentemente ficticio (INV-8). No hay campos de correo ni teléfono personal.
+- **Semilla D3**: database/seed.sql incluye tres fuentes oficiales de la organización y tres documentos simulados. La ruta histórica seeds_demo.sql queda sustituida.
 - **Ramas Git** (convención `dia-N/tema`): `dia-3/base-evidencias` (tareas 1-3), `dia-4/extractor-mcp` (tareas 6-7), `dia-5/auditor-estratega` (tareas 8-9), `dia-6/pruebas` (tareas 10-11). Commits `tipo(alcance): resumen`, en español.
 - **Escritura única**: solo la aplicación web escribe en la base; el MCP usa `preverix_ro` con `SELECT`. Toda consulta por PDO y sentencias preparadas, sin SQL concatenado.
 - Las subtareas marcadas con `*` son opcionales (pruebas y verificaciones) y pueden omitirse para un MVP más rápido, salvo las exigidas por la estrategia de pruebas del diseño.

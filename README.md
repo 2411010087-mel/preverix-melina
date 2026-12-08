@@ -1,32 +1,36 @@
-# PREVERIX — Especificación del PMV (Día 2)
+# PREVERIX · Base de evidencias
 
-**Equipo:** Eclipse
-**Integrantes:** Huaman Huaraca, María Melina — responsable de todos los archivos del repositorio (integrante único).
-**Curso:** IA y Sistemas Expertos · VI ciclo · 2026-II · Universidad Nacional de Cañete
-**Docente:** Dra. Amanda Durán Carhuamaca
+**Día 3 · Equipo Eclipse.** Aplicación local en PHP para documentar el caso FRP/PRFV de Minera Las Bambas. P1 guarda la ficha, P2 filtra el directorio, P3 muestra la evidencia y P4 registra y corrige afirmaciones. La base incluye una ficha de ejemplo y ocho participantes ficticios.
 
-## Descripción del PMV (cinco líneas)
-1. PREVERIX ayuda a un proveedor de FRP/PRFV (rejillas, plataformas y tuberías) que nunca vendió a Minera Las Bambas a entender a quién acudir y por qué canal.
-2. Convierte lo que vende el proveedor y el cliente objetivo en un expediente con cargos, evidencias, vigencia y acciones.
-3. Cada dato lleva fuente, fecha del dato, fecha de consulta, estado de evidencia y vigencia; lo inferido se muestra como «Sugerido por PREVERIX».
-4. Seis componentes: ficha, base de evidencias, directorio y mapa, extractor con IA, auditor de vacíos y agente estratega (plan R01).
-5. Stack: PHP + MySQL en XAMPP, API de Gemini, servidor MCP de solo lectura en Python y n8n. Personas solo simuladas (`DEMO-`) o publicadas oficialmente.
+## Instalación en Windows con XAMPP
 
-## Documentos del repositorio
-| Documento | Enlace |
-|---|---|
-| Producto | [.kiro/steering/product.md](.kiro/steering/product.md) |
-| Stack | [.kiro/steering/tech.md](.kiro/steering/tech.md) |
-| Estructura y convenciones | [.kiro/steering/structure.md](.kiro/steering/structure.md) |
-| Reglas e invariantes | [.kiro/steering/reglas-preverix.md](.kiro/steering/reglas-preverix.md) |
-| Requisitos | [.kiro/specs/preverix-pmv/requirements.md](.kiro/specs/preverix-pmv/requirements.md) |
-| Diseño | [.kiro/specs/preverix-pmv/design.md](.kiro/specs/preverix-pmv/design.md) |
-| Tareas | [.kiro/specs/preverix-pmv/tasks.md](.kiro/specs/preverix-pmv/tasks.md) |
-| D0 (Día 1) | [docs/D0.pdf](docs/D0.pdf) |
-| Validación | [docs/validacion.md](docs/validacion.md) |
-| ADR-001 | [docs/adr/ADR-001-aplicacion-invariante-fuente-obligatoria.md](docs/adr/ADR-001-aplicacion-invariante-fuente-obligatoria.md) |
-| ADR-002 | [docs/adr/ADR-002-historial-sin-sobrescritura.md](docs/adr/ADR-002-historial-sin-sobrescritura.md) |
+Entorno verificado: PHP 8.2.12 con `pdo_mysql`, MariaDB 10.4.32, phpMyAdmin 5.2.1 y Chrome. Las pantallas se sirven con el PHP de XAMPP. No hay dependencias de Composer ni servicios de IA para el Día 3.
 
-## Seguridad
-El repositorio no contiene claves de API. `.env` está en `.gitignore`.
+1. Extraiga el ZIP en una carpeta de trabajo. Para incorporar el avance a su repositorio, copie su contenido en la raíz de la copia local que ya usa. Incluya `.kiro` y `.gitignore`. Conserve el historial Git de esa copia.
+2. Inicie **MySQL** y **Apache** en XAMPP. Abra [phpMyAdmin local](http://localhost/phpmyadmin/). Cree una **base vacía** llamada `preverix`, con cotejamiento `utf8mb4_bin`. Si ese nombre ya está ocupado, elija uno nuevo y ajuste el DSN del paso 4.
+3. Seleccione la base en el panel izquierdo. En **Importar** ejecute primero `database/schema.sql` y después `database/seed.sql`, una sola vez y en ese orden. La semilla usa identificadores estables para reproducir las pruebas. Sus consultas finales cuentan las condiciones de la sección 3.2. Para repetir el ensayo, cree otra base vacía.
+4. Desde PowerShell, en la raíz del proyecto, ejecute `Copy-Item app/config.example.php app/config.php`. Abra la copia y complete el DSN, usuario y contraseña de su cuenta local. La cuenta de la aplicación necesita lectura de las tablas y vistas, inserción en expediente, afirmación y rechazo, y actualización en expediente y afirmación. Use una cuenta con permisos de creación de tablas, vistas y disparadores para la importación.
+5. Ejecute `C:\xampp\php\php.exe -S 127.0.0.1:8080 -t app/public` y abra [la aplicación](http://127.0.0.1:8080/). Sirva únicamente `app/public`. Detenga este servidor con Ctrl+C. Si cambia el puerto, ajuste también la dirección en el navegador.
+
+En P1 verá el objetivo del caso y los tres enlaces documentales. En P2 pruebe **Compras de bienes** y **Jefatura / superintendencia**. Abra el título inglés y despliegue la fuente para cotejar la cita. La corrección de DEMO-C-06 ya cuenta con dos versiones en la semilla. DEMO-C-01 queda preparado para crear una segunda versión frente a cámara.
+
+## Crear la ficha frente a cámara
+
+La instalación completa ya contiene la ficha exigida por la rúbrica. Para mostrar su creación sin alterar la evidencia, use una segunda base vacía, por ejemplo `preverix_ficha`. Importe allí `database/schema.sql` y luego `tests/catalogo-para-grabacion.sql`. Este último carga únicamente el cliente y sus alias.
+
+Copie la carpeta `app` a una carpeta temporal fuera del repositorio. En el `config.php` de esa copia cambie solo el nombre de la base a `preverix_ficha`. Desde la carpeta temporal que contiene esa copia, ejecute `C:\xampp\php\php.exe -S 127.0.0.1:8081 -t app/public`. Abra el puerto 8081 para crear la ficha y conserve el 8080 para mostrar el directorio sembrado. La plantilla de creación ya contiene las decisiones del D0. Seleccione el cliente y guarde.
+
+## Pruebas y defensa
+
+- [Guion de tres minutos y texto de Padlet](docs/video-y-padlet.md). Incluye la preparación, los filtros y el valor literal de la corrección.
+- [Bitácora, enmiendas y fuentes oficiales](docs/bitacora-dia3.md).
+- [V1 en phpMyAdmin](tests/V1-phpMyAdmin.sql). En la pestaña SQL de la base sembrada pegue el script completo. Se espera el error 1048 por la columna `fuente_id`.
+- [Resultados de navegador](docs/resultados-D3.txt) y [rechazos reales de la base](docs/controles-SQL.txt). Para repetir los controles SQL sobre una copia sembrada, ejecute `C:\xampp\php\php.exe tests/invariantes.php` desde la raíz. Cada intento usa una transacción con reversión.
+- [Pruebas de navegador](tests/navegador.cjs). Se ejecutaron con Playwright y Chrome como herramientas externas. V4 y el ensayo de alta escriben datos: utilice una copia recién sembrada. La versión entregada está limpia para la demostración.
+
+Para automatizar el recorrido, instale Node.js y Playwright fuera del proyecto. En PowerShell configure `$env:PLAYWRIGHT` con la ruta absoluta del módulo instalado, `$env:CHROME` con la ruta de Chrome, `$env:APP_URL='http://127.0.0.1:8080/'` y `$env:ENSAYO_D3='1'`. Para incluir P1 defina `$env:FICHA_URL='http://127.0.0.1:8081/'`. Para incluir V1 por la interfaz SQL, defina `$env:PMA_URL='http://localhost/phpmyadmin/index.php'` y `$env:PMA_DB='preverix'`. El navegador de ensayo necesita acceso local a esa base en phpMyAdmin. Si su instalación solicita autenticación, ejecute V1 manualmente con su sesión local. Lance `node tests/navegador.cjs`.
+
+## Diseño del caso
+
+Consulte el [D0](docs/D0.pdf), los [requisitos](.kiro/specs/preverix-pmv/requirements.md), el [diseño y sus enmiendas](.kiro/specs/preverix-pmv/design.md), el [estado de tareas](.kiro/specs/preverix-pmv/tasks.md) y las [decisiones de arquitectura](docs/adr/). La prueba INV-7 corresponde al extractor del Día 4.
 

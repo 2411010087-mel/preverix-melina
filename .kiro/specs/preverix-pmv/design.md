@@ -322,3 +322,15 @@ Para **todo** expediente exportado, el HTML imprimible y el JSON contienen las m
 - `docs/adr/ADR-001-aplicacion-invariante-fuente-obligatoria.md`
 - `docs/adr/ADR-002-historial-sin-sobrescritura.md`
 
+
+## Enmienda D3 · Implementación del núcleo
+
+Esta sección concreta el diseño físico y las rutas del Día 3. Los diagramas anteriores conservan la arquitectura prevista para el PMV completo.
+
+1. **Entidades.** Se implementan las nueve entidades del caso y las tres auxiliares previstas (`alias_organizacion`, `llamada_ia`, `rechazo_afirmacion`). Las dos últimas quedan disponibles para etapas posteriores y para rechazos manuales.
+2. **Ficha.** El diseño identificaba al cliente por FK y al objetivo mediante `hito_exito`. Se conserva esa correspondencia y se agrega `pais` obligatorio. P1 crea la ficha única con id 1 o edita la existente. La plantilla procede del D0. La semilla entrega la ficha creada.
+3. **Procedencia.** Antes solo la persona tenía identificador visible de simulación. Cargo, vínculo, fuente, afirmación, expediente, celda y acción incorporan `codigo` único. Sus códigos de ensayo empiezan por DEMO-. Las fuentes y afirmaciones oficiales emplean OF-. En D3 toda persona es simulada. La ficha y el plan describen el escenario académico. La organización y sus alias conservan las denominaciones documentadas.
+4. **Evidencia.** Además del control del formulario, un disparador resuelve la referencia polimórfica, comprueba sujeto y organización, procedencia, cita literal y sucesión de versiones. La FK compuesta vincula la fuente al mismo expediente. La vigencia se deriva de ambas fechas al insertar. La etiqueta «Actual» indica la última versión de la afirmación. La insignia de vigencia expresa la antigüedad de su evidencia.
+5. **Historial y rechazo.** El disparador amplía la protección de valor, cita y fuente al contenido completo. P4 archiva la anterior e inserta la nueva en una transacción. La unicidad de `reemplaza_id` impide dos sucesores del mismo registro. Un rechazo manual admite `fuente_id` nulo para documentar precisamente el intento sin fuente. Las afirmaciones conservan su FK obligatoria.
+6. **Pantallas y archivos.** D3 usa P1 ficha, P2 directorio, P3 detalle y P4 registro/corrección. Las rutas de extracción y revisión del plan general quedan para D4. La entrega usa `database/seed.sql`, `app/config.example.php` y `app/config.php` local ignorado. Los servicios manuales viven en `app/base.php` y `app/vistas/`. La semilla sustituye el evento RFQ del plan original por seis acciones pendientes, según el Documento 3.
+

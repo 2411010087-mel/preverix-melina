@@ -1,0 +1,9 @@
+P1 OK · alta y edición de la ficha en la base de grabación.
+V1 SQL OK · phpMyAdmin devolvió 1048: fuente_id no admite NULL.
+V1 P4 OK · HTML y servidor rechazaron el envío. Directorio idéntico antes y después.
+V2 OK · título inglés y traducción española en campos distintos.
+V3 OK · el filtro Validado por el usuario muestra ambos vínculos abiertos.
+V4 OK · versión 2 actual y versión 1 histórica conservan sus propios valores.
+V5 OK · ambos estados visibles, sugerencia con borde discontinuo y etiqueta Simulado en cada tarjeta.
+Móvil OK · cuatro pantallas a 375 px sin desbordamiento horizontal.
+P4 OK · alta de una afirmación independiente en P3.
