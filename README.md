@@ -1,3 +1,11 @@
+# PREVERIX · Agentes y orquestación (Día 5)
+
+El equipo Eclipse utiliza la ruta B con Visual Studio Code y el servidor MCP. Sobre una base del Día 4 con el texto A procesado, importe `database/migracion-dia5.sql` con una cuenta administradora. Abra la aplicación con la configuración local del Día 4. La navegación incorpora Mapa, Importar plan y Reporte R01.
+
+La aplicación necesita consultar las vistas del auditor y guardar planes, acciones e informes. El usuario MCP conserva solo permisos de lectura. En el mapa puede ejecutar el ensayo A2 en una transacción temporal. En VS Code reinicie el servidor PREVERIX para cargar las cuatro herramientas, seleccione el agente **Estratega PREVERIX** en el chat (o adjunte `prompts/estratega_v3.md` al modo agente y habilite las cuatro herramientas del servidor), formule las preguntas A3 y A4, solicite el plan en JSON y pegue la propuesta en Importar plan. Revise la vista previa antes de aceptar. Imprima el reporte aceptado desde el navegador.
+
+Para n8n importe `n8n/flujo_auditoria.json`, seleccione su credencial Gemini y ejecute el flujo. Los informes aparecen en Reporte R01. Consulte los resultados observados en [las pruebas](docs/pruebas-dia5.md) y las decisiones en [la bitácora](docs/bitacora-dia5.md).
+
 # PREVERIX · Día 4 · Motor de IA
 
 **Equipo Eclipse.** El extractor procesa una fuente documental simulada con Gemini. El verificador en PHP contrasta las propuestas con el texto y registra las afirmaciones aceptadas y los motivos de descarte. El directorio permite consultar la evidencia. Desde Visual Studio Code, el servidor MCP ofrece las consultas `buscar_cargos` y `ver_afirmaciones`.

@@ -13,6 +13,10 @@ try {
 $paginas=['ficha'=>'Ficha del expediente','directorio'=>'Directorio','detalle'=>'Detalle con evidencia','registro'=>'Registrar evidencia'];
 $d4=!empty($cfg['dia4']);
 if ($d4) $paginas['extractor']='Extraer afirmaciones';
+$d5=$d4 && (bool)consulta("SELECT COUNT(*) FROM information_schema.views WHERE table_schema=DATABASE() AND table_name='v_mapa_d5'")->fetchColumn();
+$nav5=$d5?['mapa'=>'Mapa','plan'=>'Importar plan','reporte'=>'Reporte R01']:[];
+$paginas+=$nav5;
+if ($d5 && isset($_GET['api'])) { require dirname(__DIR__).'/dia5/api.php'; exit; }
 $p=$_GET['p']??'ficha';
 if (!is_string($p)||!isset($paginas[$p])) {http_response_code(404);exit('Pantalla desconocida.');}
 if ($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['token'],entrada('token'))) {http_response_code(403);exit('Actualice el formulario.');}
@@ -26,7 +30,7 @@ catch (PDOException $e) {
 }
 $cuerpo=ob_get_clean();
 ?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=h($paginas[$p])?> · PREVERIX</title><link rel="stylesheet" href="estilos.css"></head><body>
-<header><div class="barra"><a class="marca" href="?p=ficha">PREVERIX</a><nav aria-label="Principal"><?php foreach (['ficha'=>'Ficha','directorio'=>'Directorio','registro'=>'Registrar']+($d4?['extractor'=>'Extraer']:[]) as $k=>$v): ?><a <?=($p===$k?'aria-current="page"':'')?> href="?p=<?=$k?>"><?=$v?></a><?php endforeach ?></nav></div></header>
+<header><div class="barra"><a class="marca" href="?p=ficha">PREVERIX</a><nav aria-label="Principal"><?php foreach (['ficha'=>'Ficha','directorio'=>'Directorio','registro'=>'Registrar']+($d4?['extractor'=>'Extraer']:[])+$nav5 as $k=>$v): ?><a <?=($p===$k?'aria-current="page"':'')?> href="?p=<?=$k?>"><?=$v?></a><?php endforeach ?></nav></div></header>
 <main><div class="cab"><p class="eyebrow">INTELIGENCIA COMERCIAL &nbsp;/&nbsp; LAS BAMBAS</p><h1><?=h($paginas[$p])?></h1></div>
 <?php if (isset($_GET['guardado'])): ?><p class="aviso" role="status">Cambios guardados.</p><?php endif ?>
 <?=$cuerpo?></main><footer>PREVERIX &nbsp; · &nbsp; Expediente académico &nbsp; / &nbsp; Perú</footer></body></html>

@@ -334,3 +334,8 @@ Esta sección concreta el diseño físico y las rutas del Día 3. Los diagramas 
 5. **Historial y rechazo.** El disparador amplía la protección de valor, cita y fuente al contenido completo. P4 archiva la anterior e inserta la nueva en una transacción. La unicidad de `reemplaza_id` impide dos sucesores del mismo registro. Un rechazo manual admite `fuente_id` nulo para documentar precisamente el intento sin fuente. Las afirmaciones conservan su FK obligatoria.
 6. **Pantallas y archivos.** D3 usa P1 ficha, P2 directorio, P3 detalle y P4 registro/corrección. Las rutas de extracción y revisión del plan general quedan para D4. La entrega usa `database/seed.sql`, `app/config.example.php` y `app/config.php` local ignorado. Los servicios manuales viven en `app/base.php` y `app/vistas/`. La semilla sustituye el evento RFQ del plan original por seis acciones pendientes, según el Documento 3.
 
+
+
+## Enmiendas del Día 5
+
+Las vistas SQL del auditor clasifican las nueve celdas y generan las tareas sin IA. El MCP comparte el cálculo con PHP y agrega ver_vacios y ver_expediente. La ruta B importa propuestas del estratega para revisión humana. plan_r01 conserva el JSON aceptado; accion registra cada paso pendiente y una huella evita duplicar una propuesta. informe_auditoria conserva la fecha y el resumen del flujo local. Las fuentes históricas quedan fuera del cálculo. La regla de cierre se aplica solo a una matriz completa de nueve celdas.

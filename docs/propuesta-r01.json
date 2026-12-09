@@ -1,0 +1,81 @@
+{
+  "plan_r01": [
+    {
+      "paso": 1,
+      "accion": "Iniciar el registro del proveedor de rejillas, plataformas y tuberías FRP por el portal documentado en la fuente simulada.",
+      "cargo_o_canal": "portal de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f"
+      ],
+      "es_verificacion": false,
+      "simulado": true
+    },
+    {
+      "paso": 2,
+      "accion": "Verificar en el portal la categoría que corresponde a la oferta FRP/PRFV antes de seleccionarla.",
+      "cargo_o_canal": "portal de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 3,
+      "accion": "Verificar por el canal oficial si DEMO-C-01 es el interlocutor para categorías. Su función solo está sugerida.",
+      "cargo_o_canal": "DEMO-C-01",
+      "pertinencia": "media",
+      "confianza": "sugerido_preverix",
+      "afirmaciones_citadas": [
+        "DEMO-A-01"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 4,
+      "accion": "Verificar en el portal el procedimiento de presentación de la ficha técnica FRP.",
+      "cargo_o_canal": "portal de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 5,
+      "accion": "Consultar los requisitos de evaluación y registrar la fuente que los confirme.",
+      "cargo_o_canal": "portal de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    },
+    {
+      "paso": 6,
+      "accion": "Verificar si llega una solicitud de cotización por el canal oficial. Sin soporte, DEMO-RFQ-001 permanece como evento simulado.",
+      "cargo_o_canal": "portal de proveedores",
+      "pertinencia": "alta",
+      "confianza": "confirmado_cliente",
+      "afirmaciones_citadas": [
+        "DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f"
+      ],
+      "es_verificacion": true,
+      "simulado": true
+    }
+  ],
+  "vacios_que_limitan_el_plan": [
+    "DEMO-M-03 · Compras de bienes / profesional: falta confirmación vigente del cliente o corroboración independiente vigente.",
+    "DEMO-M-05 · Contratos / jefatura: ninguna afirmación actual respalda un cargo de esa celda."
+  ],
+  "advertencia": "El plan no garantiza una solicitud de cotización."
+}
