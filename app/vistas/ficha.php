@@ -33,6 +33,6 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 <button><?=$ficha?'Guardar cambios':'Crear expediente'?></button></form>
 
 <?php if($ficha):
-$oficiales=consulta("SELECT a.atributo,a.valor,f.seccion,f.enlace_o_documento,f.fecha_consulta FROM v_afirmacion_actual a JOIN fuente f ON f.id=a.fuente_id WHERE a.expediente_id=? AND a.sujeto_tipo='organizacion' ORDER BY a.id",[$ficha['id']])->fetchAll();
+$oficiales=consulta("SELECT a.atributo,a.valor,f.seccion,f.enlace_o_documento,f.fecha_consulta FROM v_afirmacion_actual a JOIN fuente f ON f.id=a.fuente_id WHERE a.expediente_id=? AND a.sujeto_tipo='organizacion' AND f.codigo LIKE 'OF-%' ORDER BY a.id",[$ficha['id']])->fetchAll();
 if($oficiales): ?><section class="panel"><h2>Identidad documentada del cliente</h2>
 <?php foreach($oficiales as $o): ?><p><b><?=h(['razon_social'=>'Razón social','alias_es'=>'Denominación en español','alias_en'=>'Denominación en inglés'][$o['atributo']]??$o['atributo'])?></b> · <?=h($o['valor'])?><br><a href="<?=h($o['enlace_o_documento'])?>" target="_blank" rel="noopener noreferrer"><?=h($o['seccion'])?></a> · Consulta <?=h($o['fecha_consulta'])?></p><?php endforeach ?></section><?php endif;endif ?>

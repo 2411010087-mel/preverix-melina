@@ -1,4 +1,15 @@
-# PREVERIX · Base de evidencias
+# PREVERIX · Día 4 · Motor de IA
+
+**Equipo Eclipse.** El extractor procesa una fuente documental simulada con Gemini. El verificador en PHP contrasta las propuestas con el texto y registra las afirmaciones aceptadas y los motivos de descarte. El directorio permite consultar la evidencia. Desde Visual Studio Code, el servidor MCP ofrece las consultas `buscar_cargos` y `ver_afirmaciones`.
+
+## Ejecutar el Día 4
+
+1. Complete la instalación local descrita abajo. En una base de demostración con el esquema y la semilla del Día 3, importe una vez `database/migracion-dia4.sql`.
+2. Copie `.env.example` como `.env` en la raíz y configure su clave de Gemini y el modelo. Git excluye la configuración privada.
+3. Abra la aplicación local, elija **Extractor** y seleccione una fuente de prueba. El prompt usado y su versión anterior están en `prompts/`. El código del verificador está en `app/ia/verificador.php`.
+4. Para usar MCP en Windows, cree el entorno con `py -m venv .venv`, instale las dependencias con `.\.venv\Scripts\python.exe -m pip install -r mcp/requirements.txt` y configure en `.env` un usuario de base de datos con permiso SELECT. Abra la carpeta del proyecto en Visual Studio Code e inicie el servidor definido en `.vscode/mcp.json`.
+
+## Base del Día 3
 
 **Día 3 · Equipo Eclipse.** Aplicación local en PHP para documentar el caso FRP/PRFV de Minera Las Bambas. P1 guarda la ficha, P2 filtra el directorio, P3 muestra la evidencia y P4 registra y corrige afirmaciones. La base incluye una ficha de ejemplo y ocho participantes ficticios.
 

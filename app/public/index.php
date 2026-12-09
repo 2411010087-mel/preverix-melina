@@ -3,7 +3,7 @@ declare(strict_types=1);
 session_start();
 $_SESSION['token'] ??= bin2hex(random_bytes(24));
 require dirname(__DIR__).'/base.php';
-$config=dirname(__DIR__).'/config.php';
+$config=defined('PREVERIX_CONFIG') ? PREVERIX_CONFIG : dirname(__DIR__).'/config.php';
 if (!is_file($config)) {http_response_code(503);exit('Complete app/config.php según el README.');}
 $cfg=require $config;
 try {
@@ -11,6 +11,8 @@ try {
  $pdo->exec("SET SESSION sql_mode='STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION'");
 } catch (PDOException $e) {http_response_code(503);exit('Revise la conexión local a MariaDB.');}
 $paginas=['ficha'=>'Ficha del expediente','directorio'=>'Directorio','detalle'=>'Detalle con evidencia','registro'=>'Registrar evidencia'];
+$d4=!empty($cfg['dia4']);
+if ($d4) $paginas['extractor']='Extraer afirmaciones';
 $p=$_GET['p']??'ficha';
 if (!is_string($p)||!isset($paginas[$p])) {http_response_code(404);exit('Pantalla desconocida.');}
 if ($_SERVER['REQUEST_METHOD']==='POST' && !hash_equals($_SESSION['token'],entrada('token'))) {http_response_code(403);exit('Actualice el formulario.');}
@@ -24,7 +26,7 @@ catch (PDOException $e) {
 }
 $cuerpo=ob_get_clean();
 ?><!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><?=h($paginas[$p])?> · PREVERIX</title><link rel="stylesheet" href="estilos.css"></head><body>
-<header><div class="barra"><a class="marca" href="?p=ficha">PREVERIX</a><nav aria-label="Principal"><?php foreach (['ficha'=>'Ficha','directorio'=>'Directorio','registro'=>'Registrar'] as $k=>$v): ?><a <?=($p===$k?'aria-current="page"':'')?> href="?p=<?=$k?>"><?=$v?></a><?php endforeach ?></nav></div></header>
+<header><div class="barra"><a class="marca" href="?p=ficha">PREVERIX</a><nav aria-label="Principal"><?php foreach (['ficha'=>'Ficha','directorio'=>'Directorio','registro'=>'Registrar']+($d4?['extractor'=>'Extraer']:[]) as $k=>$v): ?><a <?=($p===$k?'aria-current="page"':'')?> href="?p=<?=$k?>"><?=$v?></a><?php endforeach ?></nav></div></header>
 <main><div class="cab"><p class="eyebrow">INTELIGENCIA COMERCIAL &nbsp;/&nbsp; LAS BAMBAS</p><h1><?=h($paginas[$p])?></h1></div>
 <?php if (isset($_GET['guardado'])): ?><p class="aviso" role="status">Cambios guardados.</p><?php endif ?>
 <?=$cuerpo?></main><footer>PREVERIX &nbsp; · &nbsp; Expediente académico &nbsp; / &nbsp; Perú</footer></body></html>

@@ -7,7 +7,7 @@ if(isset($_GET['corregir'])){
  if(!$anterior){http_response_code(409);echo '<p>Esta versión ya cambió. Consulte el historial.</p>';return;}
 }
 $sujetos=consulta("SELECT CONCAT('cargo-',id),CONCAT(codigo,' · ',titulo_original) FROM cargo UNION ALL SELECT CONCAT('persona-',id),CONCAT(identificador_publico,' · ',nombre) FROM persona")->fetchAll(PDO::FETCH_KEY_PAIR);
-$fuentes=consulta("SELECT * FROM fuente WHERE expediente_id=? AND tipo<>'oficial_cliente' ORDER BY id",[$eid])->fetchAll();
+$fuentes=consulta("SELECT * FROM fuente WHERE expediente_id=? AND codigo LIKE 'DEMO-%' ORDER BY id",[$eid])->fetchAll();
 $opciones=[];foreach($fuentes as $f) $opciones[$f['id']]=$f['codigo'].' · '.$f['seccion'];
 $sujeto=$anterior?$anterior['sujeto_tipo'].'-'.$anterior['sujeto_id']:($_GET['sujeto']??'');
 $valores=$anterior?:[];

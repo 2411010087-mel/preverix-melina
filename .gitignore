@@ -25,3 +25,4 @@ n8n/credentials*.json
 Thumbs.db
 
 /app/config.php
+/app/config.d4.local.php
