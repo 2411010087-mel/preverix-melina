@@ -1,13 +1,14 @@
-# Instalación y acceso
+# Despliegue del Día 6
 
-**Estado:** demostración local comprobada. Publicación y F4 pendientes.
+La [ficha DEMO pública de PREVERIX](https://chastise-mockup-operable.ngrok-free.dev/) muestra el expediente de Minera Las Bambas S.A., la etiqueta «Simulado» y tres referencias oficiales. El 10 de diciembre se abrió el enlace, se pulsó «Visit Site» y se comprobó el contenido de la ficha. La prueba se repitió en Chrome en incógnito, con perfil nuevo, y se verificaron el título de PREVERIX, el nombre del cliente y la etiqueta Simulado.
 
-La [aplicación local](http://127.0.0.1/preverix-d4-eclipse/) atiende las pantallas Ficha, Extraer, Mapa, Importar plan y Reporte R01. Apache sirve un directorio que contiene el punto de entrada y la hoja de estilos. La configuración PHP y el archivo .env están fuera de ese directorio. La aplicación usa una cuenta distinta de root. El servidor MCP se ejecuta localmente. El equipo también configuró el flujo de auditoría en n8n Cloud.
+## Opción utilizada
 
-El despliegue del curso requiere el panel PHP/MySQL del equipo o una cuenta de ngrok configurada para la contingencia. La instancia local limita el acceso a loopback. La instancia de n8n aloja el flujo, no las pantallas PHP.
+XAMPP y ngrok, opción de contingencia del Documento 6. Apache y MariaDB sirven la [aplicación completa en la laptop](http://127.0.0.1/preverix-d4-eclipse/). Para el recorrido F5 se utiliza esa dirección. La publicación autorizada expone únicamente la ficha de consulta. El servidor MCP sigue siendo local y n8n Cloud aloja el flujo de auditoría.
 
-## Comprobación pendiente con el hosting
+## Configuración y comprobaciones
 
-1. Crear una base DEMO y una cuenta para la aplicación. Importar el esquema, la semilla y las migraciones del Día 4 y Día 5 en el orden del README. Verificar también la fuente y las citas del plan antes de intentar F5.
-2. Configurar PDO y la API fuera de la raíz pública. Servir únicamente el contenido público de la aplicación. Comprobar que la cuenta de ejecución carece de privilegios administrativos.
-3. Registrar aquí la URL efectiva, probarla desde otro equipo y abrir una sesión privada sin cookies previas. Verificar la ficha, los datos DEMO, el recorrido y el reporte antes de grabar.
+1. Arrancar MariaDB y Apache y verificar la ficha. La aplicación utiliza una cuenta propia. Tras un cierre inesperado de MariaDB se restableció esa cuenta y sus permisos originales sobre la base DEMO.
+2. Desde la raíz, ejecutar `php -S 127.0.0.1:19865 despliegue/ficha.php`. Esta consulta la ficha del caso y presenta sus valores como texto. La configuración de PDO y las claves permanecen fuera de la vista.
+3. Conectar el agente ngrok al puerto 19865. La credencial se suministró en la laptop. Mantener los servicios activos y la laptop encendida y conectada durante la evaluación.
+4. Comprobación pública por HTTPS: ficha y estilos 200, rutas de phpMyAdmin y registro 404, solicitud POST 405.

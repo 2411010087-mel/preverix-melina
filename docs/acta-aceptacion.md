@@ -53,4 +53,4 @@ Lo comprobé con el prompt del estratega. En la versión 2, ante la pregunta A3,
 
 Si repitiera el trabajo, escribiría las pruebas automáticas desde el Día 4, junto con el verificador, y no al final. Habría detectado antes los casos límite, como las órdenes escondidas dentro de una fuente. Además, protegería desde el inicio el acceso a la API que expone el flujo de n8n, porque hoy solo comprueba que la dirección sea local.
 
-**Aceptación final.** Pendiente del despliegue público, los controles indicados como parciales y la grabación. La aceptación previa del plan comercial R01 corresponde al Día 5.
+**Aceptación final.** La [ficha pública](despliegue.md) se verificó en incógnito y se completaron los [controles F3](seguridad.md). Siguen declaradas las limitaciones funcionales de esta versión. La grabación corresponde a la integrante. La aceptación previa del plan comercial R01 corresponde al Día 5.

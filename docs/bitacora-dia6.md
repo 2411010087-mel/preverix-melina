@@ -19,8 +19,8 @@ Observaciones de revisión para la autora. En el plan R01, la persona acepta ant
 |---|---|
 | F1 | PHP 8.2.12, PHPUnit 11.5.57. Resultado observado: **OK (15 tests, 25 assertions)**. En Windows, desde la carpeta del proyecto: `php C:/xampp/htdocs/bodega/phpunit.phar -c phpunit.xml`. Requiere pdo_sqlite y mbstring. En otras instalaciones, sustituir la ruta del PHAR. |
 | F2 | [Resultados y fuentes](seguridad.md). Comparación real de MariaDB antes y después de cada extracción. |
-| F3 | Controles de entrada y salida comprobados con datos inertes. Falta la demostración exacta de la pauta. |
-| F4 | [Estado del despliegue](despliegue.md). Falta la URL pública comprobada en incógnito. |
+| F3 | Ensayo con las entradas literales de S1 y S2 completado sobre la aplicación local. Directorio y P4 devolvieron 422 al identificador inválido; el detalle devolvió 200 y mostró el valor escapado. [Resultados](seguridad.md). |
+| F4 | [Estado del despliegue](despliegue.md). Chrome en incógnito, con perfil nuevo, abrió la URL pública. Tras pulsar Visit Site se verificaron el título de PREVERIX, Minera Las Bambas y la etiqueta Simulado. |
 | F5 | Una sesión HTTP abrió la ficha, procesó ATQ-1 con Gemini, abrió el mapa, validó y aceptó la propuesta ya revisada y llegó al reporte con las citas y DEMO-RFQ-001. Chrome imprimió el [PDF del Día 6](reporte-R01-D6.pdf), de 69 671 bytes. |
 
 ## Grabación continua (máximo 5 minutos)

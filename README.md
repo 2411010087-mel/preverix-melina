@@ -1,3 +1,7 @@
+# PREVERIX · Equipo Eclipse · v1.0
+
+[Ficha pública DEMO](https://chastise-mockup-operable.ngrok-free.dev/) · [Acta de aceptación](docs/acta-aceptacion.md) · [Despliegue](docs/despliegue.md) · [Pruebas finales](docs/bitacora-dia6.md). La ficha pública está disponible mientras la laptop y el túnel estén activos.
+
 # PREVERIX · Agentes y orquestación (Día 5)
 
 El equipo Eclipse utiliza la ruta B con Visual Studio Code y el servidor MCP. Sobre una base del Día 4 con el texto A procesado, importe `database/migracion-dia5.sql` con una cuenta administradora. Abra la aplicación con la configuración local del Día 4. La navegación incorpora Mapa, Importar plan y Reporte R01.
