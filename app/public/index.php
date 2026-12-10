@@ -1,5 +1,10 @@
 <?php
 declare(strict_types=1);
+ini_set('display_errors','0');
+set_exception_handler(static function(Throwable $error): void {
+    http_response_code(500);
+    echo 'No se pudo completar la operación. Inténtelo más tarde.';
+});
 session_start();
 $_SESSION['token'] ??= bin2hex(random_bytes(24));
 require dirname(__DIR__).'/base.php';
