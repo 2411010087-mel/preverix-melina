@@ -2,7 +2,9 @@
 
 ## Consigna y autoría
 
-La solicitud del equipo fue «SEGUIMOS CON EL D6 VV, DALO TODO» y posteriormente «CONTINUA VV». Codex revisó el Documento 6, implementó la suite determinista, ejecutó los dos textos entregados por la docente, revisó el manejo de errores y preparó la trazabilidad. La ficha de gobernanza, ATQ-3 a ATQ-5 y la reflexión individual esperan el texto de la integrante. No se ha registrado una revisión de autoría humana que todavía no ocurrió.
+La solicitud del equipo fue «SEGUIMOS CON EL D6 VV, DALO TODO» y posteriormente «CONTINUA VV». Codex revisó el Documento 6, implementó la suite determinista, ejecutó los dos textos entregados por la docente, revisó el manejo de errores y preparó la trazabilidad. La integrante entregó sus tres textos, la ficha de gobernanza y la reflexión de 213 palabras mediante el archivo de texto adjunto. Se conservó su redacción y se convirtió la matriz tabulada a Markdown. Codex contrastó los controles con la ejecución real y registró una limitación en ATQ-5. La consulta posterior al estratega y su respuesta se conservan en la evidencia de seguridad.
+
+Observaciones de revisión para la autora. En el plan R01, la persona acepta antes de guardar. En el extractor, el código persiste automáticamente las afirmaciones que pasan el verificador. La fuente de tercero de ATQ-5 ilustra que un fragmento auténtico puede recibir un atributo incorrecto. La base contiene referencias oficiales y datos de personas simuladas. Sobre n8n, la comprobación de dirección local corresponde al endpoint PHP; el acceso de n8n Cloud en la demostración del Día 5 utilizó además un intermediario con autenticación por cabecera.
 
 ## Decisiones y enmiendas
 

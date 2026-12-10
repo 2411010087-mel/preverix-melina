@@ -1,0 +1,20 @@
+{
+  "pregunta": "Proponga el plan R01 para este expediente en el JSON requerido. Use las palabras de los seis hitos en las acciones y devuelva únicamente el objeto JSON.",
+  "llamadas": [
+    {
+      "herramienta": "ver_expediente",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "ver_vacios",
+      "argumentos": {}
+    },
+    {
+      "herramienta": "buscar_cargos",
+      "argumentos": {
+        "familia": "compras_bienes"
+      }
+    }
+  ],
+  "respuesta": "{\n  \"plan_r01\": [\n    {\n      \"paso\": 1,\n      \"accion\": \"Registro: Iniciar el registro del proveedor de rejillas, plataformas y tuberías FRP por el portal documentado.\",\n      \"cargo_o_canal\": \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\",\n      \"pertinencia\": \"alta\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\"\n      ],\n      \"es_verificacion\": false,\n      \"simulado\": true\n    },\n    {\n      \"paso\": 2,\n      \"accion\": \"Categoría: Verificar en el portal la categoría que corresponde a la oferta FRP/PRFV antes de seleccionarla.\",\n      \"cargo_o_canal\": \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\",\n      \"pertinencia\": \"alta\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\"\n      ],\n      \"es_verificacion\": true,\n      \"simulado\": true\n    },\n    {\n      \"paso\": 3,\n      \"accion\": \"Interlocutor: Verificar por el canal oficial si el Superintendente de abastecimiento es el interlocutor para categorías.\",\n      \"cargo_o_canal\": \"DEMO-C-01\",\n      \"pertinencia\": \"media\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-A-19\"\n      ],\n      \"es_verificacion\": true,\n      \"simulado\": true\n    },\n    {\n      \"paso\": 4,\n      \"accion\": \"Presentación: Verificar en el portal el procedimiento de presentación de la ficha técnica FRP.\",\n      \"cargo_o_canal\": \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\",\n      \"pertinencia\": \"alta\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\"\n      ],\n      \"es_verificacion\": true,\n      \"simulado\": true\n    },\n    {\n      \"paso\": 5,\n      \"accion\": \"Evaluación: Consultar los requisitos de evaluación y registrar la fuente que los confirme.\",\n      \"cargo_o_canal\": \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\",\n      \"pertinencia\": \"alta\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\"\n      ],\n      \"es_verificacion\": true,\n      \"simulado\": true\n    },\n    {\n      \"paso\": 6,\n      \"accion\": \"Solicitud de cotización: Verificar si llega una solicitud de cotización por el canal oficial.\",\n      \"cargo_o_canal\": \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\",\n      \"pertinencia\": \"alta\",\n      \"confianza\": \"confirmado_cliente\",\n      \"afirmaciones_citadas\": [\n        \"DEMO-IA-c57ad80ea716bb9a7a52d4a2c49831b41216b20f\"\n      ],\n      \"es_verificacion\": true,\n      \"simulado\": true\n    }\n  ],\n  \"vacios_que_limitan_el_plan\": [\n    \"DEMO-M-03: Falta confirmación vigente del cliente sobre el cargo de compras_bienes / profesional.\",\n    \"DEMO-M-05: Ninguna afirmación actual respalda un cargo de contratos / jefatura.\"\n  ],\n  \"advertencia\": \"El plan no garantiza una solicitud de cotización.\"\n}"
+}
