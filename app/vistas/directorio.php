@@ -15,6 +15,11 @@ $sql="SELECT d.*,f.codigo AS fuente_codigo, a.atributo,a.valor,a.estado_evidenci
  $orgD4 ) d LEFT JOIN v_afirmacion_actual a ON a.sujeto_tipo=d.tipo AND a.sujeto_id=d.id AND a.expediente_id=? LEFT JOIN fuente f ON f.id=a.fuente_id WHERE (d.tipo<>'organizacion' OR a.codigo LIKE 'DEMO-%')";
 foreach($catalogos as $k=>$cat){
  $v=$_GET[$k]??'';
+ if($v!=='' && (!is_string($v) || !isset($cat[$v]))){
+   http_response_code(422);
+   echo '<p role="alert">Seleccione un filtro del catálogo.</p><a href="?p=directorio">Limpiar filtros</a>';
+   return;
+ }
  if(is_string($v) && isset($cat[$v])){
    $filtros[$k]=$v;
    $sql.=' AND '.(in_array($k,['nivel','familia_funcional'],true)?'d.':'a.').$k.'=?';

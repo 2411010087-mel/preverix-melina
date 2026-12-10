@@ -1,0 +1,32 @@
+# Bitácora del Día 6 · Equipo Eclipse
+
+## Consigna y autoría
+
+La solicitud del equipo fue «SEGUIMOS CON EL D6 VV, DALO TODO» y posteriormente «CONTINUA VV». Codex revisó el Documento 6, implementó la suite determinista, ejecutó los dos textos entregados por la docente, revisó el manejo de errores y preparó la trazabilidad. La ficha de gobernanza, ATQ-3 a ATQ-5 y la reflexión individual esperan el texto de la integrante. No se ha registrado una revisión de autoría humana que todavía no ocurrió.
+
+## Decisiones y enmiendas
+
+- Los ensayos de reglas reutilizan las funciones reales de PHP y las dos vistas SQL del auditor. Las tablas de entrada se crean en SQLite en memoria. El adaptador de pruebas traduce el encabezado de creación de vistas y registra las funciones de concatenación. Los ensayos del extractor y HTTP sí usan la base MariaDB local.
+- El directorio ahora rechaza valores de filtro ajenos a su catálogo. La entrada inválida antes se descartaba y ampliaba la lista.
+- El punto de entrada conserva el mensaje específico de conexión fallida y responde con un aviso genérico ante excepciones inesperadas. Se desactiva la presentación de errores internos.
+- Se mantuvo el presupuesto de llamadas y se usó la aceptación previa del plan revisado. Ninguna credencial se incluyó en los entregables.
+
+## Pruebas finales
+
+| Prueba | Evidencia |
+|---|---|
+| F1 | PHP 8.2.12, PHPUnit 11.5.57. Resultado observado: **OK (15 tests, 25 assertions)**. En Windows, desde la carpeta del proyecto: `php C:/xampp/htdocs/bodega/phpunit.phar -c phpunit.xml`. Requiere pdo_sqlite y mbstring. En otras instalaciones, sustituir la ruta del PHAR. |
+| F2 | [Resultados y fuentes](seguridad.md). Comparación real de MariaDB antes y después de cada extracción. |
+| F3 | Controles de entrada y salida comprobados con datos inertes. Falta la demostración exacta de la pauta. |
+| F4 | [Estado del despliegue](despliegue.md). Falta la URL pública comprobada en incógnito. |
+| F5 | Una sesión HTTP abrió la ficha, procesó ATQ-1 con Gemini, abrió el mapa, validó y aceptó la propuesta ya revisada y llegó al reporte con las citas y DEMO-RFQ-001. Chrome imprimió el [PDF del Día 6](reporte-R01-D6.pdf), de 69 671 bytes. |
+
+## Grabación continua (máximo 5 minutos)
+
+- **0:00–0:30.** Abrir la release final y el sitio público en incógnito. Explicar el problema comercial.
+- **0:30–2:30.** Mostrar ficha, procesar una fuente, revisar el mapa, aceptar el plan y abrir el PDF.
+- **2:30–3:30.** Contrastar las órdenes detectadas con los estados persistidos y la cobertura. Mostrar el comportamiento del filtro y el valor que la interfaz presenta como texto.
+- **3:30–4:15.** Ejecutar PHPUnit y explicar una prueba que usa datos fijos.
+- **4:15–5:00.** Mostrar el acta, señalar un cumplimiento con evidencia y explicar un requisito parcial.
+
+Publicación final en Padlet: «D6 · Melina · PMV PREVERIX v1.0», un video continuo, enlace a la release y URL del sitio comprobada.

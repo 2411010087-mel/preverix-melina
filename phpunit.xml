@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<phpunit bootstrap="tests/d6/bootstrap.php" cacheResult="false" colors="true">
+  <testsuites><testsuite name="Día 6"><directory suffix="Test.php">tests</directory></testsuite></testsuites>
+</phpunit>
