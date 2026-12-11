@@ -54,3 +54,8 @@ Lo comprobé con el prompt del estratega. En la versión 2, ante la pregunta A3,
 Si repitiera el trabajo, escribiría las pruebas automáticas desde el Día 4, junto con el verificador, y no al final. Habría detectado antes los casos límite, como las órdenes escondidas dentro de una fuente. Además, protegería desde el inicio el acceso a la API que expone el flujo de n8n, porque hoy solo comprueba que la dirección sea local.
 
 **Aceptación final.** La [ficha pública](despliegue.md) se verificó en incógnito y se completaron los [controles F3](seguridad.md). Siguen declaradas las limitaciones funcionales de esta versión. La grabación corresponde a la integrante. La aceptación previa del plan comercial R01 corresponde al Día 5.
+
+
+## Anexo del examen EXF-0087
+
+La revisión del 11 de diciembre añadió VR-9 y su ensayo de contacto simulado. PHPUnit registró 16 pruebas y 30 aserciones. El estado de INV-5 se confirmó mediante un INSERT directo sobre MariaDB. La extracción mantuvo como pendientes O2 y O4 por la discrepancia de identificadores en VR-5. El plan generado por el agente se rechazó por el campo de confianza y se verificó un plan revisado. La fuente del examen está registrada localmente y falta verificar su publicación. [Respuestas y evidencia](examen-final/respuestas.md).
