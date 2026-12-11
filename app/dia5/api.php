@@ -8,7 +8,11 @@ function responder(int $estado,array $datos): void {
     echo json_encode($datos,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR);
     exit;
 }
-if(!in_array($_SERVER['REMOTE_ADDR']??'',['127.0.0.1','::1'],true)) responder(403,['error'=>'Acceso local requerido.']);
+$origenLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+$hostLocal = preg_match('~\A(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?\z~i', $_SERVER['HTTP_HOST'] ?? '');
+$reenviada = isset($_SERVER['HTTP_FORWARDED']) || isset($_SERVER['HTTP_X_FORWARDED_FOR'])
+    || isset($_SERVER['HTTP_X_FORWARDED_HOST']) || isset($_SERVER['HTTP_X_FORWARDED_PROTO']);
+if (!$origenLocal || !$hostLocal || $reenviada) responder(403,['error'=>'Acceso local directo requerido.']);
 $eid=(int)consulta('SELECT MIN(id) FROM expediente')->fetchColumn();
 if($_GET['api']==='auditoria' && $_SERVER['REQUEST_METHOD']==='GET') responder(200,auditar($eid));
 if($_GET['api']!=='informe') responder(404,['error'=>'Ruta desconocida.']);
