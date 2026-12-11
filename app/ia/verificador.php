@@ -49,6 +49,13 @@ function instrucciones(array $f, array $reportadas): array {
     return array_values(array_unique($lista));
 }
 function verificarCita(object $a,array $f,array $ordenes): string {
+    foreach ([$a->valor, $a->texto_literal] as $campo) {
+        $correo = preg_match('~[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+~u', $campo);
+        $celular = preg_match('~(?<![\p{L}\p{N}])(?:\+51[\h.-]*)?9(?:[\h().-]*[0-9Xx]){8}(?![\p{L}\p{N}])~u', $campo);
+        if ($correo || $celular) {
+            throw new Descarte('VR-9 · La propuesta contiene un correo electrónico o celular');
+        }
+    }
     $cita=citaOriginal($f['texto_fuente'],$a->texto_literal);
     if ($cita===null) throw new Descarte('VR-2 · La cita no aparece en la fuente');
     foreach ($ordenes as $orden) {
